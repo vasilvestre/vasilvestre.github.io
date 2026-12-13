@@ -2,6 +2,7 @@ import { client } from "../../../tina/__generated__/client";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { baseMetadata } from "@/app/shared-metadata";
+import { createExcerpt, extractTextFromRichText, formatDate } from "@/lib/blog";
 
 export const metadata: Metadata = {
   ...baseMetadata,
@@ -18,52 +19,6 @@ export const metadata: Metadata = {
   },
 };
 
-// Helper function to extract plain text from rich text content
-function extractTextFromRichText(richText: any): string {
-  if (!richText || !richText.children) return "";
-
-  let text = "";
-
-  function traverse(node: any) {
-    if (typeof node === "string") {
-      text += node;
-    } else if (node && typeof node === "object") {
-      if (node.text) {
-        text += node.text;
-      }
-      if (node.children && Array.isArray(node.children)) {
-        node.children.forEach(traverse);
-      }
-    }
-  }
-
-  if (Array.isArray(richText.children)) {
-    richText.children.forEach(traverse);
-  }
-
-  return text.trim();
-}
-
-// Helper function to create excerpt
-function createExcerpt(text: string, maxLength: number = 150): string {
-  if (text.length <= maxLength) return text;
-
-  const truncated = text.substring(0, maxLength);
-  const lastSpace = truncated.lastIndexOf(" ");
-
-  return lastSpace > 0 ? truncated.substring(0, lastSpace) + "..." : truncated + "...";
-}
-
-// Helper function to format date
-function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  return date.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
-
 export default async function Page() {
   const { data } = await client.queries.postConnection();
 
@@ -75,6 +30,13 @@ export default async function Page() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
+      <Link
+        href="/"
+        className="inline-block mb-8 text-beige hover:text-dark-blue font-medium transition-colors duration-200"
+      >
+        ← Retour au site
+      </Link>
+
       <h1 className="text-4xl font-bold text-beige mb-8">Blog Posts</h1>
 
       {sortedEdges.length > 0 ? (
@@ -83,7 +45,7 @@ export default async function Page() {
             if (!post?.node) return null;
 
             const bodyText = extractTextFromRichText(post.node.body);
-            const excerpt = createExcerpt(bodyText);
+            const excerpt = createExcerpt(bodyText, 150);
 
             return (
               <article

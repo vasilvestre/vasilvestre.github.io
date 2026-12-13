@@ -1,0 +1,47 @@
+// Blog pages share these so excerpts and dates stay identical everywhere.
+
+const BLOCK_NODES = ["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "code_block"];
+
+export function extractTextFromRichText(richText: any): string {
+  if (!richText || !Array.isArray(richText.children)) return "";
+
+  const textParts: string[] = [];
+
+  function traverse(node: any) {
+    if (typeof node === "string") {
+      textParts.push(node);
+    } else if (node && typeof node === "object") {
+      if (node.text) {
+        textParts.push(node.text);
+      }
+      if (Array.isArray(node.children)) {
+        node.children.forEach(traverse);
+        // Keep words from adjacent blocks apart, otherwise headings glue to paragraphs.
+        if (BLOCK_NODES.includes(node.type)) {
+          textParts.push(" ");
+        }
+      }
+    }
+  }
+
+  richText.children.forEach(traverse);
+
+  return textParts.join("").replace(/\s+/g, " ").trim();
+}
+
+export function createExcerpt(text: string, maxLength: number = 155): string {
+  if (text.length <= maxLength) return text;
+
+  const truncated = text.substring(0, maxLength);
+  const lastSpace = truncated.lastIndexOf(" ");
+
+  return lastSpace > 0 ? truncated.substring(0, lastSpace) + "..." : truncated + "...";
+}
+
+export function formatDate(dateString: string): string {
+  return new Date(dateString).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}

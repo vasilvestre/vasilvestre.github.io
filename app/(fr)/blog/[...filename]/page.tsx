@@ -1,6 +1,7 @@
 import Post from "./client-page";
 import client from "../../../../tina/__generated__/client";
 import { baseMetadata } from "@/app/shared-metadata";
+import { createExcerpt, extractTextFromRichText } from "@/lib/blog";
 import type { Metadata } from "next";
 
 // Extended post type to include featuredImage (added to TinaCMS schema)
@@ -12,46 +13,6 @@ type PostWithImage = {
   body?: any;
   featuredImage?: string | null;
 };
-
-// Helper function to extract plain text from rich text content
-function extractTextFromRichText(richText: any): string {
-  if (!richText || !richText.children) return "";
-
-  const textParts: string[] = [];
-
-  function traverse(node: any) {
-    if (typeof node === "string") {
-      textParts.push(node);
-    } else if (node && typeof node === "object") {
-      if (node.text) {
-        textParts.push(node.text);
-      }
-      if (node.children && Array.isArray(node.children)) {
-        node.children.forEach(traverse);
-        // Add space after block-level elements
-        if (node.type && ["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "code_block"].includes(node.type)) {
-          textParts.push(" ");
-        }
-      }
-    }
-  }
-
-  if (Array.isArray(richText.children)) {
-    richText.children.forEach(traverse);
-  }
-
-  return textParts.join("").replace(/\s+/g, " ").trim();
-}
-
-// Helper function to create excerpt
-function createExcerpt(text: string, maxLength: number = 155): string {
-  if (text.length <= maxLength) return text;
-
-  const truncated = text.substring(0, maxLength);
-  const lastSpace = truncated.lastIndexOf(" ");
-
-  return lastSpace > 0 ? truncated.substring(0, lastSpace) + "..." : truncated + "...";
-}
 
 export async function generateStaticParams() {
   const pages = await client.queries.postConnection();
@@ -89,7 +50,7 @@ export async function generateMetadata({
       title: post.title,
       description: excerpt,
       type: "article",
-      url: `https://vasilvestre.com/blog/${filename}`,
+      url: `https://vasilvestre.github.io/blog/${filename}`,
       images: [
         {
           url: ogImage,
@@ -105,6 +66,9 @@ export async function generateMetadata({
       title: post.title,
       description: excerpt,
       images: [ogImage],
+    },
+    alternates: {
+      canonical: `/blog/${filename}`,
     },
   };
 }

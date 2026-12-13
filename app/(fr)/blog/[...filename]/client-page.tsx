@@ -21,12 +21,20 @@ export default function Post(props: ClientPageProps) {
   });
   return (
     <>
-      <Link
-        href="/blog"
-        className="text-3xl m-8 block text-center leading-8 font-extrabold tracking-tight text-beige hover:text-dark-blue transition-colors duration-200 sm:text-4xl"
-      >
-        ← Blog
-      </Link>
+      <nav className="m-8 flex items-center justify-between gap-4">
+        <Link
+          href="/blog"
+          className="text-3xl leading-8 font-extrabold tracking-tight text-beige hover:text-dark-blue transition-colors duration-200 sm:text-4xl"
+        >
+          ← Blog
+        </Link>
+        <Link
+          href="/"
+          className="text-beige hover:text-dark-blue font-medium transition-colors duration-200"
+        >
+          Retour au site
+        </Link>
+      </nav>
 
       <div className="text-center">
         <h1 className="text-2xl mb-6 leading-7 font-bold tracking-tight text-gray-900 sm:text-3xl">
