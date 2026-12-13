@@ -1,0 +1,88 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { baseMetadata } from "@/app/shared-metadata";
+
+export const metadata: Metadata = {
+  ...baseMetadata,
+  title: "Projects",
+  description: "Open source projects by Valentin Silvestre: Jellyfin transcoding, OpenCode plugins, Home Assistant apps and more.",
+  openGraph: {
+    ...baseMetadata.openGraph,
+    title: "Projects | Valentin Silvestre",
+    description: "Open source projects by Valentin Silvestre: Jellyfin transcoding, OpenCode plugins, Home Assistant apps and more.",
+    url: "/projects",
+  },
+  alternates: {
+    canonical: "/projects",
+  },
+};
+
+const projects = [
+  {
+    name: "rrffmpeg",
+    url: "https://github.com/vasilvestre/rrffmpeg",
+    stack: "Rust",
+    description:
+      "Drop-in ffmpeg and ffprobe replacement for Jellyfin. It sends transcodes to a GPU worker over SSH.",
+  },
+  {
+    name: "not-oh-my-opencode",
+    url: "https://github.com/vasilvestre/not-oh-my-opencode",
+    stack: "TypeScript, Python",
+    description:
+      "An OpenCode v2 harness built from small bricks: 12 agents, 6 commands, 10 plugins and 6 agent skills. Each plugin ships alone on npm.",
+  },
+  {
+    name: "ha-home-energy-report",
+    url: "https://github.com/vasilvestre/ha-home-energy-report",
+    stack: "Python",
+    description:
+      "Monthly energy report for Home Assistant. Adds a sidebar panel, a per-device breakdown and a PDF export.",
+  },
+  {
+    name: "haos-addons",
+    url: "https://github.com/vasilvestre/haos-addons",
+    stack: "Shell",
+    description:
+      "Home Assistant OS apps, installed from the app store by URL. Holds PMSS Fleet Manager, one dashboard for a fleet of seedboxes.",
+  },
+  {
+    name: "totk-mod-manager-for-switch-emulators",
+    url: "https://github.com/vasilvestre/totk-mod-manager-for-switch-emulators",
+    stack: "TypeScript",
+    archived: true,
+    description: "Mod manager for Zelda: Tears of the Kingdom on the Yuzu emulator.",
+  },
+];
+
+export default function ProjectsPage() {
+  return (
+    <div className="max-w-4xl mx-auto px-4 py-8">
+      <Link
+        href="/"
+        className="inline-block mb-8 text-beige hover:text-dark-blue font-medium transition-colors duration-200"
+      >
+        ← Back to site
+      </Link>
+
+      <h1 className="text-4xl font-bold text-beige mb-8">Projects</h1>
+
+      <div className="space-y-8">
+        {projects.map((project) => (
+          <article key={project.name} className="bg-beige rounded-lg shadow-md p-6">
+            <h2 className="text-2xl font-semibold text-dark-blue mb-2">
+              <a href={project.url} target="_blank" rel="noopener" className="hover:text-green-tree transition-colors duration-200">
+                {project.name}
+              </a>
+            </h2>
+            <p className="text-sm text-gray-600 mb-3">
+              {project.stack}
+              {project.archived && <span className="ml-3 font-semibold text-dark-blue">Archived</span>}
+            </p>
+            <p className="text-dark-blue leading-relaxed">{project.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}

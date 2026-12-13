@@ -217,6 +217,15 @@ export default function Home() {
                 >
                   Visit my blog
                 </Link>
+                <Link
+                  href="/projects"
+                  className="
+                   text-center block rounded-br-2xl rounded-tl-2xl border-2 border-beige px-5 py-3 bg-transparent
+                   text-base text-beige shadow hover:text-green-tree hover:bg-beige focus:border-2 focus:border-beige sm:px-10 font-semibold
+                   "
+                >
+                  See my projects
+                </Link>
               </div>
             </div>
             <ExportedImage
