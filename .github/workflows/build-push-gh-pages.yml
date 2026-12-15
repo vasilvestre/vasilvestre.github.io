@@ -1,5 +1,4 @@
-# Sample workflow for building and deploying a Jekyll site to GitHub Pages
-name: Deploy Jekyll with GitHub Pages dependencies preinstalled
+name: Deploy to GitHub Pages
 
 on:
   # Runs on pushes targeting the default branch
@@ -22,11 +21,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-deploy:
+  build:
     runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    # The TinaCMS credentials are environment secrets of github-pages.
+    environment: github-pages
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -47,6 +45,16 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: "./out/"
+
+  # Own job on purpose: the artifacts API needs a moment to list the fresh
+  # artifact, and deploy-pages fails when it does not see it yet.
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
