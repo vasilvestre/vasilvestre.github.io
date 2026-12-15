@@ -1,5 +1,6 @@
 import { Inter } from "next/font/google";
 import Link from "next/link";
+import { OptOutButton } from "@/components/opt-out-button";
 export const metadata = {
   title: "Informations Légales",
 };
@@ -21,8 +22,8 @@ export default function Page() {
         <h1 className="text-beige font-black text-4xl md:text-3xl">Credits</h1>
         <div className="mt-6 text-xl text-light-green">
           <p>
-            Valentin SILVESTRE&apos;s website is available at vasilvestre.dev and was designed and developed by
-            Amélia MASSOT.
+            Valentin SILVESTRE&apos;s website is available at vasilvestre.dev and was designed and developed by Amélia
+            MASSOT.
           </p>
           <p>
             This website was created as part of Amélia MASSOT&apos;s web design and web development skills within the
@@ -44,8 +45,19 @@ export default function Page() {
       </section>
 
       <section className="pt-10 mx-auto max-w-md px-4 sm:max-w-3xl sm:px-6 lg:px-8 lg:max-w-7xl">
-        <h1 className="text-beige font-black text-4xl md:text-3xl">Privacy Policy</h1>
-        <p className="mt-6 text-xl text-light-green">This site does not collect any personal data.</p>
+        <h1 id="privacy" className="text-beige font-black text-4xl md:text-3xl">
+          Privacy Policy
+        </h1>
+        <p className="mt-6 text-xl text-light-green">
+          This site and its subdomains count their audience with a self-hosted Umami instance on a server I control. It
+          sets no cookie, writes nothing to your browser, and stores no IP address. Each visit is an anonymous hash that
+          rotates every month, and the query string is never recorded.
+        </p>
+        <p className="mt-4 text-xl text-light-green">
+          The records are deleted after 25 months. Browsers that send Do Not Track are ignored. You can also opt out in
+          one click on this device:
+        </p>
+        <OptOutButton />
       </section>
 
       <section className="pb-16 pt-10 mx-auto max-w-md px-4 sm:max-w-3xl sm:px-6 md:pb-32 lg:px-8 lg:max-w-7xl">

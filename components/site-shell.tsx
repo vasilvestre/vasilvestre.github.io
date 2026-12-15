@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Script from "next/script";
 
 export function SiteShell({ lang, children }: { lang: "en" | "fr"; children: React.ReactNode }) {
   const currentDate = new Date();
@@ -13,16 +12,13 @@ export function SiteShell({ lang, children }: { lang: "en" | "fr"; children: Rea
             defer
             src="https://stats.vasilvestre.dev/script.js"
             data-website-id="c05af38b-3f0b-4e19-a050-5b376198f058"
+            data-exclude-search="true"
+            data-do-not-track="true"
           ></script>
         )}
       </head>
       <body className="bg-green-tree min-h-screen flex flex-col">
         <main className="grow">{children}</main>
-        <Script
-          src={"https://analytics.umami.is/script.js"}
-          data-website-id="8145cb5c-dd40-41d9-a175-a89c3a233ec0"
-          async={true}
-        ></Script>
         <footer className="bg-beige mt-auto">
           <div className="max-w-7xl mx-auto py-12 px-6 md:flex md:items-center md:justify-between lg:px-8">
             <div className="flex justify-center space-x-6 md:order-3">
