@@ -20,14 +20,21 @@ export const metadata: Metadata = {
 const projects = [
   {
     name: "rrffmpeg",
-    url: "https://github.com/vasilvestre/rrffmpeg",
+    url: "https://vasilvestre.dev/rrffmpeg/",
     stack: "Rust",
     description:
       "Drop-in ffmpeg and ffprobe replacement for Jellyfin. It sends transcodes to a GPU worker over SSH.",
   },
   {
+    name: "opencode-dots",
+    url: "https://vasilvestre.dev/opencode-dots/",
+    stack: "Go, Shell",
+    description:
+      "A control plane that keeps your repositories maintained by AI agents, and keeps the agents on a short leash. It watches GitHub and runs fixed awf workflows: review pull requests, answer review comments, fix issues and failing checks.",
+  },
+  {
     name: "not-oh-my-opencode",
-    url: "https://github.com/vasilvestre/not-oh-my-opencode",
+    url: "https://vasilvestre.dev/not-oh-my-opencode/#install",
     stack: "TypeScript, Python",
     description:
       "An OpenCode v2 harness built from small bricks: 12 agents, 6 commands, 10 plugins and 6 agent skills. Each plugin ships alone on npm.",
