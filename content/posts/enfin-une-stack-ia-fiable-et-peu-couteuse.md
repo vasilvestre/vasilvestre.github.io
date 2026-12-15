@@ -10,7 +10,7 @@ Lorsque je parle du roi, je parle d'Opus, le grand indétrônable qui demeure in
 
 Pour piloter intelligemment mon IA agentique à travers mes projets, j'utilise désormais GLM 5.1.
 
-Je vous avais déjà parlé de Z.AI [dans mon précédent post](https://vasilvestre.github.io/blog/Ma-stack-IA-en-janvier-2026---Adieu-Copilot-). Ils ont depuis sorti un modèle qui égale et dépasse même parfois Opus dans certains domaines, pour un prix ridicule !
+Je vous avais déjà parlé de Z.AI [dans mon précédent post](https://vasilvestre.dev/blog/Ma-stack-IA-en-janvier-2026---Adieu-Copilot-). Ils ont depuis sorti un modèle qui égale et dépasse même parfois Opus dans certains domaines, pour un prix ridicule !
 
 | Prix          | Opus | GLM 5.1 |
 | ------------- | ---- | ------- |

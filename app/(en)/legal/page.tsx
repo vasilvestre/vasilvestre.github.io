@@ -21,7 +21,7 @@ export default function Page() {
         <h1 className="text-beige font-black text-4xl md:text-3xl">Credits</h1>
         <div className="mt-6 text-xl text-light-green">
           <p>
-            Valentin SILVESTRE&apos;s website is available at vasilvestre.github.io and was designed and developed by
+            Valentin SILVESTRE&apos;s website is available at vasilvestre.dev and was designed and developed by
             Amélia MASSOT.
           </p>
           <p>

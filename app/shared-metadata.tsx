@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const baseMetadata: Metadata = {
-  metadataBase: new URL("https://vasilvestre.github.io/"),
+  metadataBase: new URL("https://vasilvestre.dev/"),
   title: {
     default: "Valentin Silvestre",
     template: "%s | Valentin Silvestre",

@@ -4,7 +4,7 @@ import { MetadataRoute } from "next";
 import { client } from "../tina/__generated__/client";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://vasilvestre.github.io";
+  const baseUrl = "https://vasilvestre.dev";
 
   // Static pages
   const staticPages: MetadataRoute.Sitemap = [

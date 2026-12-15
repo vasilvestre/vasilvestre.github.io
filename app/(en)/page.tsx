@@ -19,7 +19,7 @@ export const metadata = {
   keywords:
     "Symfony developer, Sylius developer, PHP developer, France, Lille, e-commerce developer, B2B developer, B2C developer, open source contributor, technical speaker, web developer, Symfony, Sylius, PHP, Mulet, Quality, Open Source, E-commerce, B2C, B2B",
   openGraph: {
-    url: "https://vasilvestre.github.io/",
+    url: "https://vasilvestre.dev/",
     type: "website",
     title: "Valentin Silvestre | Symfony & Sylius Developer in France",
     description:
@@ -68,7 +68,7 @@ const personJsonLd = {
     addressRegion: "Hauts-de-France", // Updated based on LinkedIn
     addressCountry: "FR", // Updated based on LinkedIn and general context
   },
-  url: "https://vasilvestre.github.io/",
+  url: "https://vasilvestre.dev/",
   sameAs: [
     "https://github.com/vasilvestre",
     "https://www.linkedin.com/in/valentin-silvestre-dev/", // Corrected URL
@@ -127,7 +127,7 @@ const personJsonLd = {
         position: 1,
         item: {
           "@type": "WebSite",
-          url: "https://vasilvestre.github.io/profiler-slides/1",
+          url: "https://vasilvestre.dev/profiler-slides/1",
           name: "The State of PHP Profilers in 2024",
           description: "Slides for my presentation at AFUP Day Lille 2024.",
         },
@@ -137,7 +137,7 @@ const personJsonLd = {
         position: 2,
         item: {
           "@type": "WebSite",
-          url: "https://vasilvestre.github.io/foundry-slides/1",
+          url: "https://vasilvestre.dev/foundry-slides/1",
           name: "Creating Expressive Fixtures with Foundry",
           description: "Slides from my presentation at Lille Symfony Meetup, June 2023.",
         },
@@ -147,7 +147,7 @@ const personJsonLd = {
         position: 3,
         item: {
           "@type": "WebSite",
-          url: "https://vasilvestre.github.io/extending-sylius-1.12-09-22/1",
+          url: "https://vasilvestre.dev/extending-sylius-1.12-09-22/1",
           name: "How to properly extend Sylius API at 1.12",
           description: "Slides from my presentation at Lille Tech Meetup, September 2022.",
         },
@@ -159,7 +159,7 @@ const personJsonLd = {
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  url: "https://vasilvestre.github.io/",
+  url: "https://vasilvestre.dev/",
   name: "Valentin Silvestre - Symfony & Sylius Developer Portfolio",
   author: {
     "@type": "Person",
@@ -349,7 +349,7 @@ export default function Home() {
                         The State of PHP Profilers in 2024
                       </h3>
                       <p className="mt-5 text-base text-blue font-semibold">
-                        <Link href={"https://vasilvestre.github.io/profiler-slides/1"} target={"_blank"}>
+                        <Link href={"https://vasilvestre.dev/profiler-slides/1"} target={"_blank"}>
                           Find my slides here.
                         </Link>
                       </p>
@@ -367,7 +367,7 @@ export default function Home() {
                         Creating Expressive Fixtures with Foundry
                       </h3>
                       <p className="mt-5 text-base text-blue font-semibold">
-                        <Link href={"https://vasilvestre.github.io/foundry-slides/1"} target={"_blank"}>
+                        <Link href={"https://vasilvestre.dev/foundry-slides/1"} target={"_blank"}>
                           Find my slides here.
                         </Link>
                       </p>
@@ -385,7 +385,7 @@ export default function Home() {
                         How to properly extend Sylius API at 1.12
                       </h3>
                       <p className="mt-5 text-base text-blue font-semibold">
-                        <Link href={"https://vasilvestre.github.io/extending-sylius-1.12-09-22/1"} target={"_blank"}>
+                        <Link href={"https://vasilvestre.dev/extending-sylius-1.12-09-22/1"} target={"_blank"}>
                           Find my slides here.
                         </Link>
                       </p>

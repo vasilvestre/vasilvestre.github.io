@@ -2,7 +2,7 @@ import { client } from "../../tina/__generated__/client";
 
 export const dynamic = "force-static";
 
-const BASE_URL = "https://vasilvestre.github.io";
+const BASE_URL = "https://vasilvestre.dev";
 
 export async function GET() {
   const { data } = await client.queries.postConnection();

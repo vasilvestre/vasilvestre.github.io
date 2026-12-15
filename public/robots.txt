@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /_next/
-Sitemap: https://vasilvestre.github.io/sitemap.xml
+Sitemap: https://vasilvestre.dev/sitemap.xml

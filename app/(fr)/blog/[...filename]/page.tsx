@@ -50,7 +50,7 @@ export async function generateMetadata({
       title: post.title,
       description: excerpt,
       type: "article",
-      url: `https://vasilvestre.github.io/blog/${filename}`,
+      url: `https://vasilvestre.dev/blog/${filename}`,
       images: [
         {
           url: ogImage,
@@ -96,7 +96,7 @@ export default async function PostPage({ params }: { params: Promise<{ filename:
     author: {
       "@type": "Person",
       name: "Valentin Silvestre",
-      url: "https://vasilvestre.github.io/",
+      url: "https://vasilvestre.dev/",
     },
     publisher: {
       "@type": "Person",
@@ -112,19 +112,19 @@ export default async function PostPage({ params }: { params: Promise<{ filename:
         "@type": "ListItem",
         position: 1,
         name: "Accueil",
-        item: "https://vasilvestre.github.io/",
+        item: "https://vasilvestre.dev/",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Blog",
-        item: "https://vasilvestre.github.io/blog",
+        item: "https://vasilvestre.dev/blog",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: post.title,
-        item: `https://vasilvestre.github.io/blog/${filename}`,
+        item: `https://vasilvestre.dev/blog/${filename}`,
       },
     ],
   };
