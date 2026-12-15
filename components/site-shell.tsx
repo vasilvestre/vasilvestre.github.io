@@ -6,6 +6,16 @@ export function SiteShell({ lang, children }: { lang: "en" | "fr"; children: Rea
 
   return (
     <html lang={lang}>
+      {/* eslint-disable-next-line @next/next/no-head-element -- plain deferred script, no next/script */}
+      <head>
+        {process.env.NODE_ENV === "production" && (
+          <script
+            defer
+            src="https://stats.vasilvestre.dev/script.js"
+            data-website-id="c05af38b-3f0b-4e19-a050-5b376198f058"
+          ></script>
+        )}
+      </head>
       <body className="bg-green-tree min-h-screen flex flex-col">
         <main className="grow">{children}</main>
         <Script
