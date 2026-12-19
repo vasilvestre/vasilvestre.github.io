@@ -13,17 +13,17 @@ import Link from "next/link";
 const inter = Inter({ subsets: ["latin"] });
 export const metadata = {
   ...baseMetadata,
-  title: "Valentin Silvestre | Symfony & Sylius Developer in France",
+  title: "Valentin Silvestre | Lead Developer, Sylius & OpenCode",
   description:
-    "Valentin Silvestre is an experienced Symfony and Sylius developer based in France, specializing in e-commerce solutions and open source contributions. Contact him for your next project!",
+    "Valentin Silvestre is a lead PHP developer at Akawaka and a Sylius key contributor, based in France. He builds plugins and tooling for OpenCode, the open source coding agent.",
   keywords:
-    "Symfony developer, Sylius developer, PHP developer, France, Lille, e-commerce developer, B2B developer, B2C developer, open source contributor, technical speaker, web developer, Symfony, Sylius, PHP, Mulet, Quality, Open Source, E-commerce, B2C, B2B",
+    "OpenCode, OpenCode plugins, AI agents, coding agents, MCP, Symfony developer, Sylius developer, PHP developer, France, Lille, e-commerce developer, B2B developer, B2C developer, open source contributor, technical speaker, web developer, Symfony, Sylius, PHP, Mulet, Quality, Open Source, E-commerce, B2C, B2B",
   openGraph: {
     url: "https://vasilvestre.dev/",
     type: "website",
-    title: "Valentin Silvestre | Symfony & Sylius Developer in France",
+    title: "Valentin Silvestre | Lead Developer, Sylius & OpenCode",
     description:
-      "Valentin Silvestre is an experienced Symfony and Sylius developer based in France, specializing in e-commerce solutions and open source contributions. Contact him for your next project!",
+      "Valentin Silvestre is a lead PHP developer at Akawaka and a Sylius key contributor, based in France. He builds plugins and tooling for OpenCode, the open source coding agent.",
     images: [
       {
         url: profilePic.src,
@@ -36,9 +36,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Valentin Silvestre | Symfony & Sylius Developer in France",
+    title: "Valentin Silvestre | Lead Developer, Sylius & OpenCode",
     description:
-      "Valentin Silvestre is an experienced Symfony and Sylius developer based in France, specializing in e-commerce solutions and open source contributions. Contact him for your next project!",
+      "Valentin Silvestre is a lead PHP developer at Akawaka and a Sylius key contributor, based in France. He builds plugins and tooling for OpenCode, the open source coding agent.",
     images: [profilePic.src],
     site: "@ValentinSilves",
     creator: "@ValentinSilves",
@@ -52,7 +52,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Valentin Silvestre",
-  jobTitle: "Symfony & Sylius Developer",
+  jobTitle: "Lead Developer",
   email: "[email address removed]",
   nationality: {
     "@type": "Country",
@@ -76,7 +76,7 @@ const personJsonLd = {
     "https://bsky.app/profile/vasilvestre.bsky.social",
   ],
   description:
-    "Valentin Silvestre is an experienced Symfony and Sylius developer based in France, specializing in e-commerce solutions and open source contributions. Contact him for your next project!",
+    "Valentin Silvestre is a lead PHP developer at Akawaka and a Sylius key contributor, based in France. He builds plugins and tooling for OpenCode, the open source coding agent.",
   knowsAbout: [
     "Symfony",
     "Sylius",
@@ -102,6 +102,12 @@ const personJsonLd = {
     "Docker",
     "Open Source Contribution",
     "Technical Speaking",
+    "OpenCode",
+    "AI Coding Agents",
+    "Model Context Protocol",
+    "TypeScript",
+    "Go",
+    "Language Server Protocol",
   ],
   hasCredential: {
     "@type": "EducationalOccupationalCredential",
@@ -127,6 +133,16 @@ const personJsonLd = {
         position: 1,
         item: {
           "@type": "WebSite",
+          url: "https://vasilvestre.dev/opencode-slides/",
+          name: "AI Agentic steals my job and I like it",
+          description: "Slides from my presentation at a PHP Meetup, October 2025.",
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        item: {
+          "@type": "WebSite",
           url: "https://vasilvestre.dev/profiler-slides/1",
           name: "The State of PHP Profilers in 2024",
           description: "Slides for my presentation at AFUP Day Lille 2024.",
@@ -134,7 +150,7 @@ const personJsonLd = {
       },
       {
         "@type": "ListItem",
-        position: 2,
+        position: 3,
         item: {
           "@type": "WebSite",
           url: "https://vasilvestre.dev/foundry-slides/1",
@@ -144,7 +160,7 @@ const personJsonLd = {
       },
       {
         "@type": "ListItem",
-        position: 3,
+        position: 4,
         item: {
           "@type": "WebSite",
           url: "https://vasilvestre.dev/extending-sylius-1.12-09-22/1",
@@ -160,17 +176,59 @@ const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   url: "https://vasilvestre.dev/",
-  name: "Valentin Silvestre - Symfony & Sylius Developer Portfolio",
+  name: "Valentin Silvestre - Lead Developer Portfolio",
   author: {
     "@type": "Person",
     name: "Valentin Silvestre",
   },
   description:
-    "Portfolio website of Valentin Silvestre, a Symfony and Sylius developer from France, showcasing his work, expertise in e-commerce, and contributions to open source.",
-  keywords: "Symfony developer, Sylius developer, PHP developer, France, e-commerce, open source",
+    "Portfolio website of Valentin Silvestre, a lead PHP developer and Sylius key contributor from France, showcasing his OpenCode plugins and tooling, his e-commerce work and his open source contributions.",
+  keywords: "OpenCode, AI agents, Symfony developer, Sylius developer, PHP developer, France, e-commerce, open source",
 };
 
 const jsonLd = [personJsonLd, websiteJsonLd];
+
+const opencodeProjects = [
+  {
+    name: "not-oh-my-opencode",
+    url: "https://vasilvestre.dev/not-oh-my-opencode/",
+    stack: "TypeScript, Python",
+    description:
+      "An OpenCode v2 harness built from small bricks: 13 plugins published separately on npm, 12 agents, 6 commands and 8 skills. No binary, no telemetry, no config rewrite.",
+  },
+  {
+    name: "opencode-dots",
+    url: "https://vasilvestre.dev/opencode-dots/",
+    stack: "Go, Shell",
+    description:
+      "A control plane where agents maintain repositories. The agent only writes text; shell steps act after a publish gate, with per-repo autonomy, a spend cap and a kill switch.",
+  },
+  {
+    name: "opencode-lsp",
+    url: "https://github.com/vasilvestre/opencode-lsp",
+    stack: "TypeScript",
+    description:
+      "PHP, Twig, TypeScript, Python, Rust and Go diagnostics, plus PHP definition, references and hover, from real language servers.",
+  },
+];
+
+const upstreamContributions = [
+  {
+    title: "anomalyco/opencode#71661: expose LSP servers and diagnostics to plugins",
+    url: "https://github.com/anomalyco/opencode/pull/71661",
+    description: "Lets plugins use the LSP layer, drops the built-in server list and hardens the LSP client.",
+  },
+  {
+    title: "anomalyco/opencode#71656: reveal generic tool inputs and output in the desktop app",
+    url: "https://github.com/anomalyco/opencode/pull/71656",
+    description: "MCP and other tools without a dedicated renderer now show what they received and returned.",
+  },
+  {
+    title: "Intelligent-Internet/opencode-a2a#563: restart-safe A2A tasks",
+    url: "https://github.com/Intelligent-Internet/opencode-a2a/pull/563",
+    description: "Persists a task before the upstream call and drains side-channel events instead of quarantining sessions.",
+  },
+];
 
 export default function Home() {
   return (
@@ -184,21 +242,32 @@ export default function Home() {
                 <div className="flex gap-x-3 justify-center lg:justify-start">
                   <ExportedImage
                     src={littleBobPic}
-                    alt="Valentin Silvestre, Symfony & Sylius Developer - Profile Picture (Bob Hat Logo)"
+                    alt="Valentin Silvestre, Lead Developer - Profile Picture (Bob Hat Logo)"
                     className="w-10 h-full hidden md:block"
                     priority
                     width={40}
                     height={40}
                   />
                   <h1 className="text-4xl font-extrabold tracking-tight text-beige">
-                    Valentin Silvestre - Symfony & Sylius Developer
+                    Valentin Silvestre - Lead Developer
                   </h1>
                 </div>
                 <p className="mt-6 text-xl text-beige">
-                  Symfony & Sylius developer, working from France. Interested in quality, open source & mulet.
+                  Lead PHP developer at Akawaka and Sylius key contributor, working from France. I build plugins and
+                  tooling for <strong>OpenCode</strong>, the open source coding agent. Interested in quality, open
+                  source & mulet.
                 </p>
               </div>
               <div className="mt-12 flex flex-wrap gap-4 justify-center lg:justify-start">
+                <a
+                  href="#opencode"
+                  className="
+                   text-center block rounded-br-2xl rounded-tl-2xl border border-transparent px-5 py-3 bg-beige
+                   text-base text-green-tree shadow hover:text-beige hover:bg-green-tree focus:border-2 focus:border-beige sm:px-10 font-semibold
+                   "
+                >
+                  My OpenCode work
+                </a>
                 <a
                   href="#contact"
                   className="
@@ -248,8 +317,54 @@ export default function Home() {
             I attended the University Catholique de Lille in France and earned a Master&apos;s degree in Computer
             Science. Following that, I have worked as a <strong>professional Symfony developer</strong> in various
             companies, focusing on <strong>robust e-commerce solutions</strong> for both B2C and B2B industries.
-            Currently, I am employed by Akawaka as a <strong>Sylius developer</strong>.
+            Since 2023, I have been a <strong>lead developer</strong> at Akawaka. I am a{" "}
+            <strong>Sylius key contributor</strong> (2025-2026) and contribute to Symfony and API Platform.
           </p>
+        </div>
+      </section>
+
+      <section id="opencode" className="relative bg-linear-to-b from-blue to-green-tree py-16 sm:py-24">
+        <div className="mx-auto max-w-md px-4 sm:max-w-3xl sm:px-6 lg:max-w-7xl lg:px-8">
+          <h2 className="text-4xl font-extrabold tracking-tight text-beige md:text-3xl text-center">
+            Building on OpenCode
+          </h2>
+          <p className="mx-auto mt-5 max-w-[60ch] text-xl text-beige text-center">
+            I use <strong>OpenCode</strong> every day, and I build on it: small plugins, agent tooling, and fixes
+            upstream.
+          </p>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {opencodeProjects.map((project) => (
+              <a
+                key={project.name}
+                href={project.url}
+                target="_blank"
+                rel="noopener"
+                className="block rounded-tl-3xl rounded-br-3xl bg-beige px-6 py-8 shadow-lg hover:-translate-y-1 transition-transform"
+              >
+                <h3 className="text-lg font-bold tracking-tight text-dark-blue">{project.name}</h3>
+                <p className="mt-1 text-sm text-gray-600">{project.stack}</p>
+                <p className="mt-4 text-base text-blue font-semibold">{project.description}</p>
+              </a>
+            ))}
+          </div>
+          <h3 className="mt-16 text-2xl font-extrabold tracking-tight text-beige text-center">
+            Upstream contributions
+          </h3>
+          <ul className="mx-auto mt-6 max-w-3xl space-y-4">
+            {upstreamContributions.map((contribution) => (
+              <li key={contribution.url} className="rounded-lg bg-beige/90 px-6 py-4">
+                <a
+                  href={contribution.url}
+                  target="_blank"
+                  rel="noopener"
+                  className="font-bold text-dark-blue hover:text-green-tree"
+                >
+                  {contribution.title}
+                </a>
+                <p className="mt-1 text-blue">{contribution.description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -339,6 +454,24 @@ export default function Home() {
             </h2>
             <div className="mt-4">
               <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="pt-6 flex-row">
+                  <div className="flow-root rounded-tl-3xl rounded-br-3xl bg-beige px-6 pb-8 relative">
+                    <div className="-mt-6">
+                      <div className="inline-flex items-center justify-center text-white rounded-md bg-linear-to-r from-green-tree to-blue p-3 shadow-lg">
+                        October 2025 - PHP Meetup
+                      </div>
+                      <h3 className="mt-6 text-lg font-medium tracking-tight text-dark-blue">
+                        AI Agentic steals my job and I like it
+                      </h3>
+                      <p className="mt-5 text-base text-blue font-semibold">
+                        <Link href={"https://vasilvestre.dev/opencode-slides/"} target={"_blank"}>
+                          Find my slides here (in French).
+                        </Link>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
                 <div className="pt-6 flex-row">
                   <div className="flow-root rounded-tl-3xl rounded-br-3xl bg-beige px-6 pb-8 relative">
                     <div className="-mt-6">

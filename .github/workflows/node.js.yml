@@ -9,7 +9,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    environment: github-pages
 
     strategy:
       matrix:
@@ -23,11 +22,12 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: "npm"
       - run: npm ci
+      # Local mode needs no Tina Cloud secrets, so pull requests can run this job.
+      # The github-pages environment (and its secrets) is only used by the deploy workflow.
       - name: Generate TinaCMS types
         env:
-          NEXT_PUBLIC_TINA_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_TINA_CLIENT_ID }}
-          TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
-        run: npx tinacms build
+          TINA_PUBLIC_IS_LOCAL: "true"
+        run: npx tinacms build --local --skip-cloud-checks --noTelemetry
       - name: Generate Next.js types
         run: npx next typegen
       - run: npm run lint

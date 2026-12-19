@@ -18,13 +18,14 @@ export async function GET() {
 
   const content = `# Valentin Silvestre
 
-> Développeur Symfony & Sylius basé en France, spécialisé en e-commerce (B2B/B2C), open source et conférences.
+> Lead developer PHP chez Akawaka (Lille, France), Sylius key contributor. Construit des plugins et outils pour OpenCode, l'agent de code open source.
 
-Site personnel de Valentin Silvestre, développeur Symfony & Sylius chez Akawaka (Lille, France).
+Site personnel de Valentin Silvestre : OpenCode, Symfony, Sylius, e-commerce (B2B/B2C), open source et conférences.
 
 ## Pages principales
 
-- [Accueil](${BASE_URL}/): présentation, technologies (PHP, Symfony, Sylius), conférences, contact.
+- [Accueil](${BASE_URL}/): présentation, travail autour d'OpenCode, technologies (PHP, Symfony, Sylius), conférences, contact.
+- [Projets](${BASE_URL}/projects): not-oh-my-opencode, opencode-dots, opencode-lsp et autres projets open source.
 - [Blog](${BASE_URL}/blog): articles en français sur le développement web, PHP, Symfony, Sylius et les outils IA.
 - [Mentions légales](${BASE_URL}/legal): crédits, copyright, politique de confidentialité.
 
@@ -34,6 +35,7 @@ ${postLines.join("\n")}
 
 ## Conférences
 
+- [AI Agentic steals my job and I like it](${BASE_URL}/opencode-slides/) - PHP Meetup, octobre 2025.
 - [The State of PHP Profilers in 2024](${BASE_URL}/profiler-slides/1) - AFUP Day Lille, mai 2024.
 - [Creating Expressive Fixtures with Foundry](${BASE_URL}/foundry-slides/1) - Lille Symfony Meetup, juin 2023.
 - [How to properly extend Sylius API at 1.12](${BASE_URL}/extending-sylius-1.12-09-22/1) - Lille Tech Meetup, septembre 2022.
