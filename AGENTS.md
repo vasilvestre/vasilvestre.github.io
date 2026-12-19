@@ -67,7 +67,8 @@ TinaCMS requires cloud credentials to generate types (`tina/__generated__/`):
    - `TINA_TOKEN` - TinaCMS authentication token
 
 2. **Workflow Configuration**:
-   - CI workflows must specify `environment: github-pages` to access secrets
+   - The deploy workflow specifies `environment: github-pages` to access secrets
+   - The CI workflow (`node.js.yml`) builds Tina in local mode (`--local --skip-cloud-checks`) without secrets, because the environment rejects pull request refs
    - Run `npx tinacms build` before `npm run lint` or `npm run build`
    - Set environment variables in the build step
 
