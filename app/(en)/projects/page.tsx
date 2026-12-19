@@ -5,11 +5,11 @@ import { baseMetadata } from "@/app/shared-metadata";
 export const metadata: Metadata = {
   ...baseMetadata,
   title: "Projects",
-  description: "Open source projects by Valentin Silvestre: Jellyfin transcoding, OpenCode plugins, Home Assistant apps and more.",
+  description: "Open source projects by Valentin Silvestre: OpenCode plugins and agent tooling, Jellyfin transcoding, Home Assistant apps and more.",
   openGraph: {
     ...baseMetadata.openGraph,
     title: "Projects | Valentin Silvestre",
-    description: "Open source projects by Valentin Silvestre: Jellyfin transcoding, OpenCode plugins, Home Assistant apps and more.",
+    description: "Open source projects by Valentin Silvestre: OpenCode plugins and agent tooling, Jellyfin transcoding, Home Assistant apps and more.",
     url: "/projects",
   },
   alternates: {
@@ -19,11 +19,11 @@ export const metadata: Metadata = {
 
 const projects = [
   {
-    name: "rrffmpeg",
-    url: "https://vasilvestre.dev/rrffmpeg/",
-    stack: "Rust",
+    name: "not-oh-my-opencode",
+    url: "https://vasilvestre.dev/not-oh-my-opencode/#install",
+    stack: "TypeScript, Python",
     description:
-      "Drop-in ffmpeg and ffprobe replacement for Jellyfin. It sends transcodes to a GPU worker over SSH.",
+      "An OpenCode v2 harness built from small bricks: 13 plugins, 12 agents, 6 commands and 8 agent skills. Each plugin ships alone on npm.",
   },
   {
     name: "opencode-dots",
@@ -33,11 +33,18 @@ const projects = [
       "A control plane that keeps your repositories maintained by AI agents, and keeps the agents on a short leash. It watches GitHub and runs fixed awf workflows: review pull requests, answer review comments, fix issues and failing checks.",
   },
   {
-    name: "not-oh-my-opencode",
-    url: "https://vasilvestre.dev/not-oh-my-opencode/#install",
-    stack: "TypeScript, Python",
+    name: "opencode-lsp",
+    url: "https://github.com/vasilvestre/opencode-lsp",
+    stack: "TypeScript",
     description:
-      "An OpenCode v2 harness built from small bricks: 12 agents, 6 commands, 10 plugins and 6 agent skills. Each plugin ships alone on npm.",
+      "OpenCode plugin with PHP, Twig, TypeScript, Python, Rust and Go diagnostics, plus PHP definition, references and hover, from real language servers.",
+  },
+  {
+    name: "rrffmpeg",
+    url: "https://vasilvestre.dev/rrffmpeg/",
+    stack: "Rust",
+    description:
+      "Drop-in ffmpeg and ffprobe replacement for Jellyfin. It sends transcodes to a GPU worker over SSH.",
   },
   {
     name: "ha-home-energy-report",
@@ -52,13 +59,6 @@ const projects = [
     stack: "Shell",
     description:
       "Home Assistant OS apps, installed from the app store by URL. Holds PMSS Fleet Manager, one dashboard for a fleet of seedboxes.",
-  },
-  {
-    name: "totk-mod-manager-for-switch-emulators",
-    url: "https://github.com/vasilvestre/totk-mod-manager-for-switch-emulators",
-    stack: "TypeScript",
-    archived: true,
-    description: "Mod manager for Zelda: Tears of the Kingdom on the Yuzu emulator.",
   },
 ];
 
@@ -84,7 +84,6 @@ export default function ProjectsPage() {
             </h2>
             <p className="text-sm text-gray-600 mb-3">
               {project.stack}
-              {project.archived && <span className="ml-3 font-semibold text-dark-blue">Archived</span>}
             </p>
             <p className="text-dark-blue leading-relaxed">{project.description}</p>
           </article>
