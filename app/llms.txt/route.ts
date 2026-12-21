@@ -1,4 +1,5 @@
 import { client } from "../../tina/__generated__/client";
+import { isPublished } from "@/lib/blog";
 
 export const dynamic = "force-static";
 
@@ -9,11 +10,18 @@ export async function GET() {
 
   const posts = (data.postConnection?.edges ?? [])
     .map((edge) => edge?.node)
-    .filter((post): post is NonNullable<typeof post> => Boolean(post))
+    .filter((post): post is NonNullable<typeof post> => Boolean(post) && isPublished(post?.date))
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
+  const english = await client.queries.postEnConnection();
+  const englishLines = (english.data.postEnConnection?.edges ?? [])
+    .map((edge) => edge?.node)
+    .filter((post): post is NonNullable<typeof post> => Boolean(post) && isPublished(post?.date))
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .map((post) => `- [${post.title}](${BASE_URL}/en/blog/${post._sys.filename}): ${post.date.slice(0, 10)}`);
+
   const postLines = posts.map(
-    (post) => `- [${post.title}](${BASE_URL}/blog/${post._sys.filename}): ${post.date.slice(0, 10)}`
+    (post) => `- [${post.title}](${BASE_URL}/blog/${post._sys.filename}): ${post.date.slice(0, 10)}`,
   );
 
   const content = `# Valentin Silvestre
@@ -32,7 +40,7 @@ Site personnel de Valentin Silvestre : OpenCode, Symfony, Sylius, e-commerce (B2
 ## Articles
 
 ${postLines.join("\n")}
-
+${englishLines.length > 0 ? `\n## Articles in English\n\n${englishLines.join("\n")}\n` : ""}
 ## Conférences
 
 - [AI Agentic steals my job and I like it](${BASE_URL}/opencode-slides/) - PHP Meetup, octobre 2025.

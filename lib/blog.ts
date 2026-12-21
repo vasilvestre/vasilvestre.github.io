@@ -38,10 +38,17 @@ export function createExcerpt(text: string, maxLength: number = 155): string {
   return lastSpace > 0 ? truncated.substring(0, lastSpace) + "..." : truncated + "...";
 }
 
-export function formatDate(dateString: string): string {
-  return new Date(dateString).toLocaleDateString("en-US", {
+export function formatDate(dateString: string, locale: string = "en-US"): string {
+  return new Date(dateString).toLocaleDateString(locale, {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
+}
+
+// A post dated in the future stays out of the build until a later deploy, so
+// a series can be merged at once and released day by day by the scheduled build.
+export function isPublished(date: string | null | undefined, now: Date = new Date()): boolean {
+  if (!date) return true;
+  return new Date(date).getTime() <= now.getTime();
 }

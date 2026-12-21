@@ -1,4 +1,38 @@
 import { defineConfig } from "tinacms";
+import type { TinaField } from "tinacms";
+const postFields: TinaField[] = [
+  {
+    type: "string",
+    name: "title",
+    label: "Title",
+    isTitle: true,
+    required: true,
+  },
+  {
+    type: "image",
+    name: "featuredImage",
+    label: "Featured Image",
+    required: false,
+  },
+  {
+    type: "datetime",
+    name: "date",
+    label: "Publication Date",
+    required: true,
+  },
+  {
+    type: "datetime",
+    name: "updatedAt",
+    label: "Last Updated",
+    required: false,
+  },
+  {
+    type: "rich-text",
+    name: "body",
+    label: "Body",
+    isBody: true,
+  },
+];
 
 // Your hosting provider likely exposes this as an environment variable
 const branch = process.env.GITHUB_BRANCH || process.env.VERCEL_GIT_COMMIT_REF || process.env.HEAD || "main";
@@ -28,41 +62,20 @@ export default defineConfig({
         name: "post",
         label: "Posts",
         path: "content/posts",
-        fields: [
-          {
-            type: "string",
-            name: "title",
-            label: "Title",
-            isTitle: true,
-            required: true,
-          },
-          {
-            type: "image",
-            name: "featuredImage",
-            label: "Featured Image",
-            required: false,
-          },
-          {
-            type: "datetime",
-            name: "date",
-            label: "Publication Date",
-            required: true,
-          },
-          {
-            type: "datetime",
-            name: "updatedAt",
-            label: "Last Updated",
-            required: false,
-          },
-          {
-            type: "rich-text",
-            name: "body",
-            label: "Body",
-            isBody: true,
-          },
-        ],
+        fields: postFields,
         ui: {
           router: ({ document }) => `/blog/${document._sys.filename}`,
+        },
+      },
+      {
+        // English translations. A file here shares its name with the French
+        // post it translates, so both pages find each other by filename.
+        name: "postEn",
+        label: "Posts (English)",
+        path: "content/posts-en",
+        fields: postFields,
+        ui: {
+          router: ({ document }) => `/en/blog/${document._sys.filename}`,
         },
       },
     ],
