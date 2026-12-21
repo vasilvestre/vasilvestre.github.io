@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { baseMetadata } from "@/app/shared-metadata";
 import { createExcerpt, extractTextFromRichText, formatDate, isPublished } from "@/lib/blog";
-import { publishedEnglishFilenames } from "@/lib/blog-posts";
+import { publishedTranslations } from "@/lib/blog-posts";
 import { LanguageSwitch } from "@/components/language-switch";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const { data } = await client.queries.postConnection();
-  const hasEnglish = (await publishedEnglishFilenames()).size > 0;
+  const hasEnglish = (await publishedTranslations()).length > 0;
 
   const sortedEdges = [...(data.postConnection?.edges ?? [])]
     .filter((edge: any) => isPublished(edge?.node?.date))

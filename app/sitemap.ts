@@ -3,7 +3,7 @@ export const dynamic = "force-static";
 import { MetadataRoute } from "next";
 import { client } from "../tina/__generated__/client";
 import { isPublished } from "@/lib/blog";
-import { publishedEnglishFilenames } from "@/lib/blog-posts";
+import { publishedTranslations } from "@/lib/blog-posts";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://vasilvestre.dev";
@@ -42,8 +42,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.6,
       })) || [];
 
-  const englishPages: MetadataRoute.Sitemap = Array.from(await publishedEnglishFilenames()).map((filename) => ({
-    url: `${baseUrl}/en/blog/${filename}`,
+  const englishPages: MetadataRoute.Sitemap = (await publishedTranslations()).map(({ en }) => ({
+    url: `${baseUrl}/en/blog/${en}`,
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));

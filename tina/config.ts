@@ -68,12 +68,22 @@ export default defineConfig({
         },
       },
       {
-        // English translations. A file here shares its name with the French
-        // post it translates, so both pages find each other by filename.
+        // English translations, each with its own English filename. The
+        // translationOf field names the French post, so both pages find each
+        // other and the URL of the English post reads in English.
         name: "postEn",
         label: "Posts (English)",
         path: "content/posts-en",
-        fields: postFields,
+        fields: [
+          postFields[0],
+          {
+            type: "string",
+            name: "translationOf",
+            label: "French post filename (without .md)",
+            required: true,
+          },
+          ...postFields.slice(1),
+        ],
         ui: {
           router: ({ document }) => `/en/blog/${document._sys.filename}`,
         },
