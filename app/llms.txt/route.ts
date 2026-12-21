@@ -1,4 +1,5 @@
 import { client } from "../../tina/__generated__/client";
+import { isPublished } from "@/lib/blog";
 
 export const dynamic = "force-static";
 
@@ -9,7 +10,7 @@ export async function GET() {
 
   const posts = (data.postConnection?.edges ?? [])
     .map((edge) => edge?.node)
-    .filter((post): post is NonNullable<typeof post> => Boolean(post))
+    .filter((post): post is NonNullable<typeof post> => Boolean(post) && isPublished(post?.date))
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   const postLines = posts.map(

@@ -2,7 +2,7 @@ import { client } from "../../../tina/__generated__/client";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { baseMetadata } from "@/app/shared-metadata";
-import { createExcerpt, extractTextFromRichText, formatDate } from "@/lib/blog";
+import { createExcerpt, extractTextFromRichText, formatDate, isPublished } from "@/lib/blog";
 
 export const metadata: Metadata = {
   ...baseMetadata,
@@ -22,7 +22,9 @@ export const metadata: Metadata = {
 export default async function Page() {
   const { data } = await client.queries.postConnection();
 
-  const sortedEdges = [...(data.postConnection?.edges ?? [])].sort((a: any, b: any) => {
+  const sortedEdges = [...(data.postConnection?.edges ?? [])]
+    .filter((edge: any) => isPublished(edge?.node?.date))
+    .sort((a: any, b: any) => {
     const dateA = a?.node?.date ? new Date(a.node.date).getTime() : 0;
     const dateB = b?.node?.date ? new Date(b.node.date).getTime() : 0;
     return dateB - dateA;

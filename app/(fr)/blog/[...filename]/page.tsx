@@ -1,7 +1,7 @@
 import Post from "./client-page";
 import client from "../../../../tina/__generated__/client";
 import { baseMetadata } from "@/app/shared-metadata";
-import { createExcerpt, extractTextFromRichText } from "@/lib/blog";
+import { createExcerpt, extractTextFromRichText, isPublished } from "@/lib/blog";
 import type { Metadata } from "next";
 
 // Extended post type to include featuredImage (added to TinaCMS schema)
@@ -16,9 +16,11 @@ type PostWithImage = {
 
 export async function generateStaticParams() {
   const pages = await client.queries.postConnection();
-  const paths = pages.data?.postConnection?.edges?.map((edge: any) => ({
-    filename: edge?.node?._sys.breadcrumbs,
-  }));
+  const paths = pages.data?.postConnection?.edges
+    ?.filter((edge: any) => isPublished(edge?.node?.date))
+    .map((edge: any) => ({
+      filename: edge?.node?._sys.breadcrumbs,
+    }));
 
   return paths || [];
 }

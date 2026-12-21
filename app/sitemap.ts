@@ -2,6 +2,7 @@ export const dynamic = "force-static";
 
 import { MetadataRoute } from "next";
 import { client } from "../tina/__generated__/client";
+import { isPublished } from "@/lib/blog";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://vasilvestre.dev";
@@ -31,7 +32,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Dynamic blog posts
   const posts = await client.queries.postConnection();
   const blogPages: MetadataRoute.Sitemap =
-    posts.data?.postConnection?.edges?.map((post: any) => ({
+    posts.data?.postConnection?.edges
+      ?.filter((post: any) => isPublished(post?.node?.date))
+      .map((post: any) => ({
       url: `${baseUrl}/blog/${post?.node?._sys.filename}`,
       lastModified: post?.node?.updatedAt ? new Date(post.node.updatedAt) : new Date(post?.node?.date || new Date()),
       changeFrequency: "monthly" as const,
