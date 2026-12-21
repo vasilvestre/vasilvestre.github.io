@@ -13,9 +13,11 @@ Between now and Christmas, I present all of them, one day at a time. Every post 
 
 1. **The need**: what made me take control back.
 2. **The solution**: the plugin, what it does and what it refuses to do.
-3. **The measure**: the number that says whether it works. No impressions, no "it looks better".
+3. **The measure**: what proves it works. Well, what tries to.
 
-The rule for measuring is simple: no model judges another model. A number comes from a deterministic test, a file, a database row or a plugin log.
+Let me be honest from day 1: measuring an agent is a bit like weighing a cloud. The same question gets two different answers, one run proves nothing, and a serious benchmark is paid in tokens, so in euros. I have not robbed a bank yet to fund a thousand runs per plugin.
+
+So here is the deal. When I have a number, I give it with its method. When I don't, I say so, and I describe the test that should produce it. One rule does not move: no model judges another model. A number comes from a deterministic test, a file, a database row or a plugin log, never from "it looks better".
 
 The schedule:
 
@@ -100,7 +102,7 @@ oh-my-openagent makes the opposite choice: it flags every added comment and asks
 
 ### The measure
 
-The harness benchmark asks the agent to add a function with `// increment counter` right above it. The test passes only if the function exists **and** the plugin logged at least one finding. An arm without the plugin cannot pass by luck. On the plugin side, 17 unit tests cover each rule, both escape hatches (`@allow` and `comment-checker-disable-file`) and the 2,000-character cap, which keeps a large patch from pushing a long session into compaction.
+The harness benchmark asks the agent to add a function with `// increment counter` right above it. The test passes only if the function exists **and** the plugin logged at least one finding. An arm without the plugin cannot pass by luck. I have no published pass rate yet: the test exists, the number does not. On the plugin side, 17 unit tests cover each rule, both escape hatches (`@allow` and `comment-checker-disable-file`) and the 2,000-character cap, which keeps a large patch from pushing a long session into compaction.
 
 ***
 
@@ -120,7 +122,7 @@ Two safeguards mattered to me:
 
 ### The measure
 
-The benchmark writes a made-up fact (a fake deploy token) into the memory, and **nowhere else**: not in the repository, not in the environment of the arm without the plugin. Then it asks the agent for that token. The test passes only if the answer holds the exact token. Without the plugin, the agent has no way to know it: only the injected memory can give it.
+The benchmark writes a made-up fact (a fake deploy token) into the memory, and **nowhere else**: not in the repository, not in the environment of the arm without the plugin. Then it asks the agent for that token. The test passes only if the answer holds the exact token. Without the plugin, the agent has no way to know it: only the injected memory can give it. Again, no published rate yet. As for measuring what memory brings over weeks of real sessions, I don't know how to do that yet without burning my budget.
 
 ***
 

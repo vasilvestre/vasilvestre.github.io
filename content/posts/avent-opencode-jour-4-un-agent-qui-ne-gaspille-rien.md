@@ -124,4 +124,4 @@ opencode plugin add @vasilvestre/opencode-agent-presets
 opencode plugin add @vasilvestre/opencode-todo-enforcer
 ```
 
-Demain, jour 5, le cadeau : tout assembler en un seul paquet, mesurer l'ensemble, et aller au-delà du terminal.
+Demain, jour 5, le cadeau : tout assembler en un seul paquet, mesurer l'ensemble, et passer des prompts aux workflows.

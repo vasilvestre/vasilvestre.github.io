@@ -12,7 +12,7 @@ En quatre jours, douze plugins :
 * [Jour 3](https://vasilvestre.dev/blog/avent-opencode-jour-3-un-agent-qui-voit-le-code-comme-un-ide) : voir le code comme un IDE (opencode-lsp, lsp-suggest).
 * [Jour 4](https://vasilvestre.dev/blog/avent-opencode-jour-4-un-agent-qui-ne-gaspille-rien) : ne gaspiller ni contexte ni patience (mcp-lazy, provider-tuning, agent-presets, todo-enforcer).
 
-Joyeux Noël. Le dernier jour répond à trois questions : comment tout installer d'un coup, comment savoir si l'ensemble aide vraiment, et que faire quand l'agent sort du terminal.
+Joyeux Noël. Le dernier jour répond à trois questions : comment tout installer d'un coup, comment savoir si l'ensemble aide vraiment, et comment répéter une tâche sans la réexpliquer.
 
 ***
 
@@ -72,15 +72,11 @@ Une règle d'écriture accompagne ces outils, dans les instructions de l'agent l
 
 ***
 
-## Solution 3 : quand l'agent sort du terminal
+## Solution 3 : des workflows plutôt que des prompts
 
-Les plugins améliorent une session. Ils ne répondent pas à une autre question : comment confier à des agents l'entretien de dépôts entiers, sans les laisser faire n'importe quoi ?
+Certaines tâches reviennent chaque semaine : relire une PR, répondre aux commentaires de revue, corriger une CI rouge. Les réexpliquer à l'agent à chaque fois, c'est un prompt de plus à écrire, et un résultat qui change d'une fois sur l'autre.
 
-**[opencode-awf](https://github.com/vasilvestre/opencode-awf)** fait le pont avec [AWF](https://github.com/awf-project/cli), un moteur de workflows. Chaque workflow installé devient un skill. L'agent lance un workflow depuis la conversation, et chaque étape d'agent tourne dans un sous-agent dédié pendant que la session principale attend le résultat. Le plugin note aussi le travail qui ressemblait à un workflow sans en déclencher un, sous forme de proposition.
-
-**[opencode-dots](https://github.com/vasilvestre/opencode-dots)** va plus loin : c'est un plan de contrôle qui surveille GitHub, transforme ce qu'il trouve en tâches, et lance des workflows fixes pour relire des PR, répondre aux commentaires de revue et corriger des issues. Le principe central tient en une phrase : **l'agent écrit du texte, les étapes shell portent tous les effets de bord**. L'agent ne commit pas, ne pousse pas, ne poste pas et ne fusionne pas. Une étape shell le fait, après accord d'une porte qui connaît le niveau d'autonomie donné au dépôt : `observe`, `propose`, `act` ou `auto`.
-
-La mesure y est aussi. Un exemple : avec trois projets ouverts, un serveur OpenCode occupe 428 Mo avec le délai d'inactivité par défaut de 60 minutes, et 242 Mo avec un délai d'une minute. D'où le réglage par défaut des postes de travail : 5 minutes. Chaque décision de ce genre est consignée dans un ADR.
+**[opencode-awf](https://github.com/vasilvestre/opencode-awf)** fait le pont avec [AWF](https://github.com/awf-project/cli), un moteur de workflows. Chaque workflow installé devient un skill. L'agent lance un workflow depuis la conversation, et chaque étape d'agent tourne dans un sous-agent dédié pendant que la session principale attend le résultat. Les étapes shell, elles, tournent normalement : l'agent écrit du texte, le shell agit. Le plugin note aussi le travail qui ressemblait à un workflow sans en déclencher un, sous forme de proposition : c'est comme ça que je repère le prochain workflow à écrire.
 
 **[opencode-settings-ui](https://github.com/vasilvestre/opencode-settings-ui)**, enfin, est une application web locale pour éditer `opencode.jsonc` et les réglages du CLI. Chaque champ affiche l'aide tirée du schéma officiel et de la documentation v2. Utile quand une configuration de treize plugins commence à ressembler à un roman.
 

@@ -13,9 +13,11 @@ D'ici Noël, je vous les présente tous, un jour à la fois. Chaque article suit
 
 1. **Le besoin** : ce qui m'a fait reprendre la main.
 2. **La solution** : le plugin, ce qu'il fait et ce qu'il refuse de faire.
-3. **La mesure** : le chiffre qui dit si ça marche. Pas d'impression, pas de « ça a l'air mieux ».
+3. **La mesure** : ce qui prouve que ça marche. Enfin, ce qui essaie.
 
-La règle de la mesure est simple : aucun modèle ne juge un autre modèle. Un chiffre vient d'un test déterministe, d'un fichier, d'une ligne en base ou d'un log de plugin.
+Autant être honnête dès le jour 1 : mesurer un agent, c'est un peu comme peser un nuage. La même question donne deux réponses différentes, une exécution ne prouve rien, et un benchmark sérieux se paie en tokens, donc en euros. Je n'ai pas encore braqué une banque pour financer mille exécutions par plugin.
+
+Alors voici le contrat. Quand j'ai un chiffre, je le donne avec sa méthode. Quand je n'en ai pas, je le dis, et je décris le test qui devrait le produire. Une règle ne bouge pas : aucun modèle ne juge un autre modèle. Un chiffre vient d'un test déterministe, d'un fichier, d'une ligne en base ou d'un log de plugin, jamais d'un « ça a l'air mieux ».
 
 Le programme :
 
@@ -100,7 +102,7 @@ oh-my-openagent fait le choix inverse : il signale chaque commentaire ajouté et
 
 ### La mesure
 
-Le banc de test du harnais demande à l'agent d'ajouter une fonction avec `// increment counter` juste au-dessus. Le test ne passe que si la fonction existe **et** que le plugin a journalisé au moins un signalement. Un bras sans plugin ne peut donc pas réussir par chance. Côté plugin, 17 tests unitaires couvrent chaque règle, les deux échappatoires (`@allow` et `comment-checker-disable-file`) et la troncature à 2 000 caractères, qui empêche un gros patch de pousser une longue session vers la compaction.
+Le banc de test du harnais demande à l'agent d'ajouter une fonction avec `// increment counter` juste au-dessus. Le test ne passe que si la fonction existe **et** que le plugin a journalisé au moins un signalement. Un bras sans plugin ne peut donc pas réussir par chance. Je n'ai pas encore de taux de réussite publié : c'est le test qui existe, pas encore le chiffre. Côté plugin, 17 tests unitaires couvrent chaque règle, les deux échappatoires (`@allow` et `comment-checker-disable-file`) et la troncature à 2 000 caractères, qui empêche un gros patch de pousser une longue session vers la compaction.
 
 ***
 
@@ -120,7 +122,7 @@ Deux garde-fous me tenaient à cœur :
 
 ### La mesure
 
-Le banc de test écrit un fait inventé (un jeton de déploiement fictif) dans la mémoire, et **nulle part ailleurs** : ni dans le dépôt, ni dans l'environnement du bras sans plugin. Puis il demande ce jeton à l'agent. Le test ne passe que si la réponse contient le jeton exact. Sans le plugin, l'agent n'a aucun moyen de le connaître : seule la mémoire injectée peut le lui donner.
+Le banc de test écrit un fait inventé (un jeton de déploiement fictif) dans la mémoire, et **nulle part ailleurs** : ni dans le dépôt, ni dans l'environnement du bras sans plugin. Puis il demande ce jeton à l'agent. Le test ne passe que si la réponse contient le jeton exact. Sans le plugin, l'agent n'a aucun moyen de le connaître : seule la mémoire injectée peut le lui donner. Là encore, pas de taux publié pour l'instant. Mesurer ce que la mémoire apporte sur des semaines de vraies sessions, en revanche, je ne sais pas encore le faire sans y laisser mon budget.
 
 ***
 

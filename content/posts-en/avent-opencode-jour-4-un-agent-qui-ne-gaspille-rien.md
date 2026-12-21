@@ -124,4 +124,4 @@ opencode plugin add @vasilvestre/opencode-agent-presets
 opencode plugin add @vasilvestre/opencode-todo-enforcer
 ```
 
-Tomorrow, day 5, the gift: put everything in one package, measure the whole, and go beyond the terminal.
+Tomorrow, day 5, the gift: put everything in one package, measure the whole, and move from prompts to workflows.
