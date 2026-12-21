@@ -5,11 +5,13 @@ import { baseMetadata } from "@/app/shared-metadata";
 export const metadata: Metadata = {
   ...baseMetadata,
   title: "Projects",
-  description: "Open source projects by Valentin Silvestre: OpenCode plugins and agent tooling, Jellyfin transcoding, Home Assistant apps and more.",
+  description:
+    "Open source projects by Valentin Silvestre: OpenCode plugins and agent tooling, Jellyfin transcoding, Home Assistant apps and more.",
   openGraph: {
     ...baseMetadata.openGraph,
     title: "Projects | Valentin Silvestre",
-    description: "Open source projects by Valentin Silvestre: OpenCode plugins and agent tooling, Jellyfin transcoding, Home Assistant apps and more.",
+    description:
+      "Open source projects by Valentin Silvestre: OpenCode plugins and agent tooling, Jellyfin transcoding, Home Assistant apps and more.",
     url: "/projects",
   },
   alternates: {
@@ -23,7 +25,14 @@ const projects = [
     url: "https://vasilvestre.dev/not-oh-my-opencode/#install",
     stack: "TypeScript, Python",
     description:
-      "An OpenCode v2 harness built from small bricks: 13 plugins, 12 agents, 6 commands and 8 agent skills. Each plugin ships alone on npm.",
+      "An OpenCode v2 harness built from small bricks: 15 plugins, 12 agents, 7 commands and 9 agent skills. Each plugin ships alone on npm.",
+  },
+  {
+    name: "opencode-agents",
+    url: "https://github.com/vasilvestre/opencode-agents",
+    stack: "JavaScript",
+    description:
+      "OpenCode v2 plugin that registers the not-oh-my-opencode agents and slash commands as one standalone npm package, without the harness.",
   },
   {
     name: "opencode-dots",
@@ -43,8 +52,7 @@ const projects = [
     name: "rrffmpeg",
     url: "https://vasilvestre.dev/rrffmpeg/",
     stack: "Rust",
-    description:
-      "Drop-in ffmpeg and ffprobe replacement for Jellyfin. It sends transcodes to a GPU worker over SSH.",
+    description: "Drop-in ffmpeg and ffprobe replacement for Jellyfin. It sends transcodes to a GPU worker over SSH.",
   },
   {
     name: "ha-home-energy-report",
@@ -78,13 +86,16 @@ export default function ProjectsPage() {
         {projects.map((project) => (
           <article key={project.name} className="bg-beige rounded-lg shadow-md p-6">
             <h2 className="text-2xl font-semibold text-dark-blue mb-2">
-              <a href={project.url} target="_blank" rel="noopener" className="hover:text-green-tree transition-colors duration-200">
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener"
+                className="hover:text-green-tree transition-colors duration-200"
+              >
                 {project.name}
               </a>
             </h2>
-            <p className="text-sm text-gray-600 mb-3">
-              {project.stack}
-            </p>
+            <p className="text-sm text-gray-600 mb-3">{project.stack}</p>
             <p className="text-dark-blue leading-relaxed">{project.description}</p>
           </article>
         ))}

@@ -33,7 +33,7 @@ Site personnel de Valentin Silvestre : OpenCode, Symfony, Sylius, e-commerce (B2
 ## Pages principales
 
 - [Accueil](${BASE_URL}/): présentation, travail autour d'OpenCode, technologies (PHP, Symfony, Sylius), conférences, contact.
-- [Projets](${BASE_URL}/projects): not-oh-my-opencode, opencode-dots, opencode-lsp et autres projets open source.
+- [Projets](${BASE_URL}/projects): not-oh-my-opencode, opencode-agents, opencode-dots, opencode-lsp et autres projets open source.
 - [Blog](${BASE_URL}/blog): articles en français sur le développement web, PHP, Symfony, Sylius et les outils IA.
 - [Mentions légales](${BASE_URL}/legal): crédits, copyright, politique de confidentialité.
 
