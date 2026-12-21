@@ -1,5 +1,6 @@
 ---
 title: "OpenCode Advent, day 1: an agent that writes like a senior and remembers"
+translationOf: avent-opencode-jour-1-un-agent-qui-parle-comme-un-senior
 date: 2026-12-21T06:00:00.000Z
 ---
 

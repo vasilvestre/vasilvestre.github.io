@@ -1,11 +1,12 @@
 ---
 title: "OpenCode Advent, day 4: an agent that wastes neither context nor patience"
+translationOf: avent-opencode-jour-4-un-agent-qui-ne-gaspille-rien
 date: 2026-12-24T06:00:00.000Z
 ---
 
 ## Recap
 
-[Day 1](https://vasilvestre.dev/en/blog/avent-opencode-jour-1-un-agent-qui-parle-comme-un-senior): write like a senior. [Day 2](https://vasilvestre.dev/en/blog/avent-opencode-jour-2-un-agent-qui-ne-casse-rien): break nothing. [Day 3](https://vasilvestre.dev/en/blog/avent-opencode-jour-3-un-agent-qui-voit-le-code-comme-un-ide): see code like an IDE. On Christmas Eve, we talk about savings: tokens, money and patience.
+[Day 1](https://vasilvestre.dev/en/blog/opencode-advent-day-1-an-agent-that-writes-like-a-senior): write like a senior. [Day 2](https://vasilvestre.dev/en/blog/opencode-advent-day-2-an-agent-that-breaks-nothing): break nothing. [Day 3](https://vasilvestre.dev/en/blog/opencode-advent-day-3-an-agent-that-sees-code-like-an-ide): see code like an IDE. On Christmas Eve, we talk about savings: tokens, money and patience.
 
 ***
 

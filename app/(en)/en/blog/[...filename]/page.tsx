@@ -1,41 +1,53 @@
 import PostEn from "./client-page";
 import client from "../../../../../tina/__generated__/client";
 import { baseMetadata } from "@/app/shared-metadata";
-import { createExcerpt, extractTextFromRichText, isPublished } from "@/lib/blog";
-import { hasPublishedFrenchPost } from "@/lib/blog-posts";
+import { createExcerpt, extractTextFromRichText } from "@/lib/blog";
+import { hasPublishedFrenchPost, publishedTranslations } from "@/lib/blog-posts";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
 type PostWithImage = {
   title: string;
   date: string;
   updatedAt?: string | null;
+  translationOf: string;
   body?: any;
   featuredImage?: string | null;
 };
 
+// Every English post, plus the French filename of each one when it differs:
+// English posts were first served under the French filename, and those links
+// must keep working.
 export async function generateStaticParams() {
-  const pages = await client.queries.postEnConnection();
-  const paths = pages.data?.postEnConnection?.edges
-    ?.filter((edge) => isPublished(edge?.node?.date))
-    .map((edge) => ({
-      filename: edge?.node?._sys.breadcrumbs,
-    }));
-
-  return paths || [];
+  const translations = await publishedTranslations();
+  const english = translations.map(({ en }) => ({ filename: [en] }));
+  const legacy = translations.filter(({ fr, en }) => fr !== en).map(({ fr }) => ({ filename: [fr] }));
+  return [...english, ...legacy];
 }
 
-async function load(filename: string[]) {
-  const data = await client.queries.postEn({ relativePath: `${filename.join("/")}.md` });
+// The English filename this URL now lives at, when it is an old French-named URL.
+async function movedTo(filename: string): Promise<string | undefined> {
+  const translations = await publishedTranslations();
+  if (translations.some(({ en }) => en === filename)) return undefined;
+  return translations.find(({ fr }) => fr === filename)?.en;
+}
+
+async function load(filename: string) {
+  const data = await client.queries.postEn({ relativePath: `${filename}.md` });
   const post = data.data.postEn as PostWithImage;
   const excerpt = createExcerpt(extractTextFromRichText(post.body));
   return { data, post, excerpt };
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ filename: string[] }> }): Promise<Metadata> {
-  const resolvedParams = await params;
-  const filename = resolvedParams.filename.join("/");
-  const { post, excerpt } = await load(resolvedParams.filename);
-  const hasFrench = await hasPublishedFrenchPost(filename);
+  const filename = (await params).filename.join("/");
+  const moved = await movedTo(filename);
+  if (moved) {
+    return { robots: { index: false }, alternates: { canonical: `/en/blog/${moved}` } };
+  }
+
+  const { post, excerpt } = await load(filename);
+  const hasFrench = await hasPublishedFrenchPost(post.translationOf);
   const ogImage = post.featuredImage || "/assets/images/portrait-valentin.webp";
 
   return {
@@ -61,17 +73,19 @@ export async function generateMetadata({ params }: { params: Promise<{ filename:
     alternates: {
       canonical: `/en/blog/${filename}`,
       ...(hasFrench && {
-        languages: { fr: `/blog/${filename}`, en: `/en/blog/${filename}` },
+        languages: { fr: `/blog/${post.translationOf}`, en: `/en/blog/${filename}` },
       }),
     },
   };
 }
 
 export default async function PostEnPage({ params }: { params: Promise<{ filename: string[] }> }) {
-  const resolvedParams = await params;
-  const filename = resolvedParams.filename.join("/");
-  const { data, post, excerpt } = await load(resolvedParams.filename);
-  const hasFrench = await hasPublishedFrenchPost(filename);
+  const filename = (await params).filename.join("/");
+  const moved = await movedTo(filename);
+  if (moved) redirect(`/en/blog/${moved}`);
+
+  const { data, post, excerpt } = await load(filename);
+  const hasFrench = await hasPublishedFrenchPost(post.translationOf);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -89,7 +103,7 @@ export default async function PostEnPage({ params }: { params: Promise<{ filenam
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PostEn {...data} alternateHref={hasFrench ? `/blog/${filename}` : undefined}></PostEn>
+      <PostEn {...data} alternateHref={hasFrench ? `/blog/${post.translationOf}` : undefined}></PostEn>
     </>
   );
 }

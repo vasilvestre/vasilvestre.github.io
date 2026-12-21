@@ -1,5 +1,6 @@
 ---
 title: "OpenCode Advent, day 5: the gift, put it all together and measure it"
+translationOf: avent-opencode-jour-5-tout-assembler-et-le-mesurer
 date: 2026-12-25T06:00:00.000Z
 ---
 
@@ -7,10 +8,10 @@ date: 2026-12-25T06:00:00.000Z
 
 In four days, twelve plugins:
 
-* [Day 1](https://vasilvestre.dev/en/blog/avent-opencode-jour-1-un-agent-qui-parle-comme-un-senior): write like a senior and remember (plain-style, comment-checker, dream-memory).
-* [Day 2](https://vasilvestre.dev/en/blog/avent-opencode-jour-2-un-agent-qui-ne-casse-rien): break nothing (tool-guard, shell-guard, hashline-edit).
-* [Day 3](https://vasilvestre.dev/en/blog/avent-opencode-jour-3-un-agent-qui-voit-le-code-comme-un-ide): see code like an IDE (opencode-lsp, lsp-suggest).
-* [Day 4](https://vasilvestre.dev/en/blog/avent-opencode-jour-4-un-agent-qui-ne-gaspille-rien): waste neither context nor patience (mcp-lazy, provider-tuning, agent-presets, todo-enforcer).
+* [Day 1](https://vasilvestre.dev/en/blog/opencode-advent-day-1-an-agent-that-writes-like-a-senior): write like a senior and remember (plain-style, comment-checker, dream-memory).
+* [Day 2](https://vasilvestre.dev/en/blog/opencode-advent-day-2-an-agent-that-breaks-nothing): break nothing (tool-guard, shell-guard, hashline-edit).
+* [Day 3](https://vasilvestre.dev/en/blog/opencode-advent-day-3-an-agent-that-sees-code-like-an-ide): see code like an IDE (opencode-lsp, lsp-suggest).
+* [Day 4](https://vasilvestre.dev/en/blog/opencode-advent-day-4-an-agent-that-wastes-nothing): waste neither context nor patience (mcp-lazy, provider-tuning, agent-presets, todo-enforcer).
 
 Merry Christmas. The last day answers three questions: how to install everything at once, how to know whether the whole set really helps, and how to repeat a task without explaining it again.
 

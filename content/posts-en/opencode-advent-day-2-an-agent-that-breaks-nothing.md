@@ -1,11 +1,12 @@
 ---
 title: "OpenCode Advent, day 2: an agent that breaks nothing"
+translationOf: avent-opencode-jour-2-un-agent-qui-ne-casse-rien
 date: 2026-12-22T06:00:00.000Z
 ---
 
 ## Recap
 
-Yesterday, [day 1](https://vasilvestre.dev/en/blog/avent-opencode-jour-1-un-agent-qui-parle-comme-un-senior): an agent that writes like a senior and remembers. Today, we move from tone to actions. Same thread as always: a need, a solution, a measure.
+Yesterday, [day 1](https://vasilvestre.dev/en/blog/opencode-advent-day-1-an-agent-that-writes-like-a-senior): an agent that writes like a senior and remembers. Today, we move from tone to actions. Same thread as always: a need, a solution, a measure.
 
 ***
 

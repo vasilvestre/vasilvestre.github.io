@@ -1,11 +1,12 @@
 ---
 title: "OpenCode Advent, day 3: an agent that sees code like an IDE"
+translationOf: avent-opencode-jour-3-un-agent-qui-voit-le-code-comme-un-ide
 date: 2026-12-23T06:00:00.000Z
 ---
 
 ## Recap
 
-[Day 1](https://vasilvestre.dev/en/blog/avent-opencode-jour-1-un-agent-qui-parle-comme-un-senior): write like a senior. [Day 2](https://vasilvestre.dev/en/blog/avent-opencode-jour-2-un-agent-qui-ne-casse-rien): break nothing. Today, the topic I care about most, because it touches OpenCode itself.
+[Day 1](https://vasilvestre.dev/en/blog/opencode-advent-day-1-an-agent-that-writes-like-a-senior): write like a senior. [Day 2](https://vasilvestre.dev/en/blog/opencode-advent-day-2-an-agent-that-breaks-nothing): break nothing. Today, the topic I care about most, because it touches OpenCode itself.
 
 ***
 
