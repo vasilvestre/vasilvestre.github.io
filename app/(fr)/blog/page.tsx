@@ -3,6 +3,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { baseMetadata } from "@/app/shared-metadata";
 import { createExcerpt, extractTextFromRichText, formatDate, isPublished } from "@/lib/blog";
+import { publishedEnglishFilenames } from "@/lib/blog-posts";
+import { LanguageSwitch } from "@/components/language-switch";
 
 export const metadata: Metadata = {
   ...baseMetadata,
@@ -21,14 +23,15 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const { data } = await client.queries.postConnection();
+  const hasEnglish = (await publishedEnglishFilenames()).size > 0;
 
   const sortedEdges = [...(data.postConnection?.edges ?? [])]
     .filter((edge: any) => isPublished(edge?.node?.date))
     .sort((a: any, b: any) => {
-    const dateA = a?.node?.date ? new Date(a.node.date).getTime() : 0;
-    const dateB = b?.node?.date ? new Date(b.node.date).getTime() : 0;
-    return dateB - dateA;
-  });
+      const dateA = a?.node?.date ? new Date(a.node.date).getTime() : 0;
+      const dateB = b?.node?.date ? new Date(b.node.date).getTime() : 0;
+      return dateB - dateA;
+    });
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
@@ -39,7 +42,10 @@ export default async function Page() {
         ← Retour au site
       </Link>
 
-      <h1 className="text-4xl font-bold text-beige mb-8">Blog Posts</h1>
+      <div className="flex items-baseline justify-between gap-4 mb-8">
+        <h1 className="text-4xl font-bold text-beige">Blog Posts</h1>
+        <LanguageSwitch lang="fr" alternateHref={hasEnglish ? "/en/blog" : undefined} />
+      </div>
 
       {sortedEdges.length > 0 ? (
         <div className="space-y-8">

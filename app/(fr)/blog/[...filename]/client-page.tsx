@@ -3,6 +3,7 @@ import { useTina } from "tinacms/dist/react";
 import { PostQuery } from "../../../../tina/__generated__/types";
 import { ContentBlock } from "@/components/blocks/ContentBlock";
 import Link from "next/link";
+import { LanguageSwitch } from "@/components/language-switch";
 
 interface ClientPageProps {
   query: string;
@@ -10,6 +11,7 @@ interface ClientPageProps {
     relativePath: string;
   };
   data: PostQuery;
+  alternateHref?: string;
 }
 
 export default function Post(props: ClientPageProps) {
@@ -28,12 +30,12 @@ export default function Post(props: ClientPageProps) {
         >
           ← Blog
         </Link>
-        <Link
-          href="/"
-          className="text-beige hover:text-dark-blue font-medium transition-colors duration-200"
-        >
-          Retour au site
-        </Link>
+        <div className="flex items-center gap-6">
+          <LanguageSwitch lang="fr" alternateHref={props.alternateHref} />
+          <Link href="/" className="text-beige hover:text-dark-blue font-medium transition-colors duration-200">
+            Retour au site
+          </Link>
+        </div>
       </nav>
 
       <div className="text-center">

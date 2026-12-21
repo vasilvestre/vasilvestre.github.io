@@ -38,8 +38,8 @@ export function createExcerpt(text: string, maxLength: number = 155): string {
   return lastSpace > 0 ? truncated.substring(0, lastSpace) + "..." : truncated + "...";
 }
 
-export function formatDate(dateString: string): string {
-  return new Date(dateString).toLocaleDateString("en-US", {
+export function formatDate(dateString: string, locale: string = "en-US"): string {
+  return new Date(dateString).toLocaleDateString(locale, {
     year: "numeric",
     month: "long",
     day: "numeric",

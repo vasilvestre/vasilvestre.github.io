@@ -2,6 +2,7 @@ import Post from "./client-page";
 import client from "../../../../tina/__generated__/client";
 import { baseMetadata } from "@/app/shared-metadata";
 import { createExcerpt, extractTextFromRichText, isPublished } from "@/lib/blog";
+import { publishedEnglishFilenames } from "@/lib/blog-posts";
 import type { Metadata } from "next";
 
 // Extended post type to include featuredImage (added to TinaCMS schema)
@@ -25,11 +26,7 @@ export async function generateStaticParams() {
   return paths || [];
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ filename: string[] }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ filename: string[] }> }): Promise<Metadata> {
   const resolvedParams = await params;
   const filename = resolvedParams.filename.join("/");
   const data = await client.queries.post({
@@ -39,6 +36,7 @@ export async function generateMetadata({
   const post = data.data.post as PostWithImage;
   const bodyText = extractTextFromRichText(post.body);
   const excerpt = createExcerpt(bodyText);
+  const hasEnglish = (await publishedEnglishFilenames()).has(filename);
 
   // Build OpenGraph image - use featured image if exists, otherwise default portrait
   const ogImage = post.featuredImage || "/assets/images/portrait-valentin.webp";
@@ -71,6 +69,9 @@ export async function generateMetadata({
     },
     alternates: {
       canonical: `/blog/${filename}`,
+      ...(hasEnglish && {
+        languages: { fr: `/blog/${filename}`, en: `/en/blog/${filename}` },
+      }),
     },
   };
 }
@@ -85,6 +86,7 @@ export default async function PostPage({ params }: { params: Promise<{ filename:
   const post = data.data.post as PostWithImage;
   const bodyText = extractTextFromRichText(post.body);
   const excerpt = createExcerpt(bodyText);
+  const hasEnglish = (await publishedEnglishFilenames()).has(filename);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -135,7 +137,7 @@ export default async function PostPage({ params }: { params: Promise<{ filename:
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      <Post {...data}></Post>
+      <Post {...data} alternateHref={hasEnglish ? `/en/blog/${filename}` : undefined}></Post>
     </>
   );
 }
