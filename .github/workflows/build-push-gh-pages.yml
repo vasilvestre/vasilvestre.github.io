@@ -8,10 +8,14 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-  # Rebuilds every morning (06:10 UTC, 07:10 in Paris), so a post dated in the
-  # future goes live on its day without a new commit.
+  # Rebuilds every morning, so a post dated in the future goes live on its day
+  # without a new commit. GitHub can drop a scheduled run under load (the
+  # 22 December run never started), so two later runs back the first one up.
+  # A rebuild with nothing new deploys the same site again.
   schedule:
-    - cron: "10 6 * * *"
+    - cron: "10 6 * * *" # 07:10 in Paris
+    - cron: "47 6 * * *" # 07:47 in Paris
+    - cron: "23 8 * * *" # 09:23 in Paris
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
