@@ -5,6 +5,7 @@ import { baseMetadata } from "@/app/shared-metadata";
 import { createExcerpt, extractTextFromRichText, formatDate, isPublished } from "@/lib/blog";
 import { publishedTranslations } from "@/lib/blog-posts";
 import { LanguageSwitch } from "@/components/language-switch";
+import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
   ...baseMetadata,
@@ -34,68 +35,64 @@ export default async function Page() {
     });
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
-      <Link
-        href="/"
-        className="inline-block mb-8 text-beige hover:text-dark-blue font-medium transition-colors duration-200"
-      >
-        ← Retour au site
-      </Link>
+    <>
+      <SiteHeader current="blog" />
+      <div className="max-w-4xl mx-auto px-4 py-8">
+        <div className="flex items-baseline justify-between gap-4 mb-8">
+          <h1 className="text-4xl font-bold text-beige">Blog Posts</h1>
+          <LanguageSwitch lang="fr" alternateHref={hasEnglish ? "/en/blog" : undefined} />
+        </div>
 
-      <div className="flex items-baseline justify-between gap-4 mb-8">
-        <h1 className="text-4xl font-bold text-beige">Blog Posts</h1>
-        <LanguageSwitch lang="fr" alternateHref={hasEnglish ? "/en/blog" : undefined} />
-      </div>
+        {sortedEdges.length > 0 ? (
+          <div className="space-y-8">
+            {sortedEdges.map((post: any) => {
+              if (!post?.node) return null;
 
-      {sortedEdges.length > 0 ? (
-        <div className="space-y-8">
-          {sortedEdges.map((post: any) => {
-            if (!post?.node) return null;
+              const bodyText = extractTextFromRichText(post.node.body);
+              const excerpt = createExcerpt(bodyText, 150);
 
-            const bodyText = extractTextFromRichText(post.node.body);
-            const excerpt = createExcerpt(bodyText, 150);
+              return (
+                <article
+                  key={post.node.id}
+                  className="bg-beige rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow duration-200"
+                >
+                  <h2 className="text-2xl font-semibold text-dark-blue mb-3">
+                    <Link
+                      href={`/blog/${post.node._sys.filename}`}
+                      className="hover:text-green-tree transition-colors duration-200"
+                    >
+                      {post.node.title}
+                    </Link>
+                  </h2>
 
-            return (
-              <article
-                key={post.node.id}
-                className="bg-beige rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow duration-200"
-              >
-                <h2 className="text-2xl font-semibold text-dark-blue mb-3">
+                  <div className="text-sm text-gray-600 mb-3">
+                    {post.node.date && <span>Published: {formatDate(post.node.date)}</span>}
+                    {post.node.updatedAt && post.node.updatedAt !== post.node.date && (
+                      <span className="ml-4">Updated: {formatDate(post.node.updatedAt)}</span>
+                    )}
+                  </div>
+
+                  {excerpt && <p className="text-dark-blue mb-4 leading-relaxed">{excerpt}</p>}
+
                   <Link
                     href={`/blog/${post.node._sys.filename}`}
-                    className="hover:text-green-tree transition-colors duration-200"
+                    className="inline-flex items-center text-dark-blue hover:text-green-tree font-medium transition-colors duration-200"
                   >
-                    {post.node.title}
+                    Read more
+                    <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
                   </Link>
-                </h2>
-
-                <div className="text-sm text-gray-600 mb-3">
-                  {post.node.date && <span>Published: {formatDate(post.node.date)}</span>}
-                  {post.node.updatedAt && post.node.updatedAt !== post.node.date && (
-                    <span className="ml-4">Updated: {formatDate(post.node.updatedAt)}</span>
-                  )}
-                </div>
-
-                {excerpt && <p className="text-dark-blue mb-4 leading-relaxed">{excerpt}</p>}
-
-                <Link
-                  href={`/blog/${post.node._sys.filename}`}
-                  className="inline-flex items-center text-dark-blue hover:text-green-tree font-medium transition-colors duration-200"
-                >
-                  Read more
-                  <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </Link>
-              </article>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="text-center py-12">
-          <p className="text-beige text-lg">No blog posts found.</p>
-        </div>
-      )}
-    </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="text-center py-12">
+            <p className="text-beige text-lg">No blog posts found.</p>
+          </div>
+        )}
+      </div>
+    </>
   );
 }

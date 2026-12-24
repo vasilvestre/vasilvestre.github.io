@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { baseMetadata } from "@/app/shared-metadata";
+import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
   ...baseMetadata,
@@ -72,34 +72,30 @@ const projects = [
 
 export default function ProjectsPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
-      <Link
-        href="/"
-        className="inline-block mb-8 text-beige hover:text-dark-blue font-medium transition-colors duration-200"
-      >
-        ← Back to site
-      </Link>
+    <>
+      <SiteHeader current="projects" />
+      <div className="max-w-4xl mx-auto px-4 py-8">
+        <h1 className="text-4xl font-bold text-beige mb-8">Projects</h1>
 
-      <h1 className="text-4xl font-bold text-beige mb-8">Projects</h1>
-
-      <div className="space-y-8">
-        {projects.map((project) => (
-          <article key={project.name} className="bg-beige rounded-lg shadow-md p-6">
-            <h2 className="text-2xl font-semibold text-dark-blue mb-2">
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener"
-                className="hover:text-green-tree transition-colors duration-200"
-              >
-                {project.name}
-              </a>
-            </h2>
-            <p className="text-sm text-gray-600 mb-3">{project.stack}</p>
-            <p className="text-dark-blue leading-relaxed">{project.description}</p>
-          </article>
-        ))}
+        <div className="space-y-8">
+          {projects.map((project) => (
+            <article key={project.name} className="bg-beige rounded-lg shadow-md p-6">
+              <h2 className="text-2xl font-semibold text-dark-blue mb-2">
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener"
+                  className="hover:text-green-tree transition-colors duration-200"
+                >
+                  {project.name}
+                </a>
+              </h2>
+              <p className="text-sm text-gray-600 mb-3">{project.stack}</p>
+              <p className="text-dark-blue leading-relaxed">{project.description}</p>
+            </article>
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

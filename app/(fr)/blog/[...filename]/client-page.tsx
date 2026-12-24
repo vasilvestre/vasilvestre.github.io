@@ -4,6 +4,7 @@ import { PostQuery } from "../../../../tina/__generated__/types";
 import { ContentBlock } from "@/components/blocks/ContentBlock";
 import Link from "next/link";
 import { LanguageSwitch } from "@/components/language-switch";
+import { SiteHeader } from "@/components/site-header";
 
 interface ClientPageProps {
   query: string;
@@ -23,6 +24,7 @@ export default function Post(props: ClientPageProps) {
   });
   return (
     <>
+      <SiteHeader current="blog" />
       <nav className="m-8 flex items-center justify-between gap-4">
         <Link
           href="/blog"
@@ -30,12 +32,7 @@ export default function Post(props: ClientPageProps) {
         >
           ← Blog
         </Link>
-        <div className="flex items-center gap-6">
-          <LanguageSwitch lang="fr" alternateHref={props.alternateHref} />
-          <Link href="/" className="text-beige hover:text-dark-blue font-medium transition-colors duration-200">
-            Retour au site
-          </Link>
-        </div>
+        <LanguageSwitch lang="fr" alternateHref={props.alternateHref} />
       </nav>
 
       <div className="text-center">
