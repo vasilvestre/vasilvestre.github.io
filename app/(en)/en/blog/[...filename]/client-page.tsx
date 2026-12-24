@@ -3,6 +3,7 @@ import { useTina } from "tinacms/dist/react";
 import { PostEnQuery } from "../../../../../tina/__generated__/types";
 import { ContentBlock } from "@/components/blocks/ContentBlock";
 import { LanguageSwitch } from "@/components/language-switch";
+import { SiteHeader } from "@/components/site-header";
 import Link from "next/link";
 
 interface ClientPageProps {
@@ -23,6 +24,7 @@ export default function PostEn(props: ClientPageProps) {
   });
   return (
     <>
+      <SiteHeader current="blog" blogHref="/en/blog" />
       <nav className="m-8 flex items-center justify-between gap-4">
         <Link
           href="/en/blog"
@@ -30,12 +32,7 @@ export default function PostEn(props: ClientPageProps) {
         >
           ← Blog
         </Link>
-        <div className="flex items-center gap-6">
-          <LanguageSwitch lang="en" alternateHref={props.alternateHref} />
-          <Link href="/" className="text-beige hover:text-dark-blue font-medium transition-colors duration-200">
-            Back to the site
-          </Link>
-        </div>
+        <LanguageSwitch lang="en" alternateHref={props.alternateHref} />
       </nav>
 
       <div className="text-center">
