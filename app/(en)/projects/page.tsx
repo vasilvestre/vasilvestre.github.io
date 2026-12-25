@@ -49,6 +49,13 @@ const projects = [
       "OpenCode plugin with PHP, Twig, TypeScript, Python, Rust and Go diagnostics, plus PHP definition, references and hover, from real language servers.",
   },
   {
+    name: "Work OS",
+    url: "https://vasilvestre.dev/bloodwork/",
+    stack: "Blood",
+    description:
+      "A tiny isometric office for your coding agents. Every OpenCode or Claude Code session sits at its project's desk, and walks over when it needs an answer. Linux desktop app, with a demo in the browser.",
+  },
+  {
     name: "rrffmpeg",
     url: "https://vasilvestre.dev/rrffmpeg/",
     stack: "Rust",
