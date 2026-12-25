@@ -2,6 +2,7 @@
 title: "OpenCode Advent, day 5: the gift, put it all together and measure it"
 translationOf: avent-opencode-jour-5-tout-assembler-et-le-mesurer
 date: 2026-12-25T06:00:00.000Z
+updatedAt: 2026-12-25T10:30:00.000Z
 ---
 
 ## Recap
@@ -57,13 +58,23 @@ It is the opposite of oh-my-openagent's approach, which ships one large plugin, 
 
 Since day one, I have repeated the same rule: no model judges another model. Here are the tools that keep it true.
 
-**`measure.mjs`** reads the events each plugin logs when the `log` option is on:
+**[pearl](https://github.com/vasilvestre/pearl)** answers the hardest question: does the harness help on real tasks, not only on my home-made tests? It runs [Harbor](https://pypi.org/project/harbor/) tasks, such as Terminal-Bench ones, with OpenCode, and compares several arms side by side: for example no plugin against the full harness.
 
 ```sh
-node measure.mjs --days 7
+pearl run bench.json --tasks short --arms bare,harness --name first
+pearl view
 ```
 
-It counts events per plugin, the most frequent field combinations (`action=rewrite, kind=rtk`), and above all **the plugins that logged nothing**. A plugin that stayed silent for a week may be useless on your setup: that is as useful to know as a high count.
+What matters for an honest measure:
+
+* **A provider outage is not an agent error.** It is named `provider`, tried again, and never scored. After six provider failures in a row, the run stops instead of piling up failures.
+* **Arms share one queue.** A slow hour hits every arm, not only the one that happened to run then.
+* **The comparison says whether the gap is more than luck.** For each task: tests passed, time, tokens, cost and tool calls, arm against arm.
+* **Every run is traceable.** Model, OpenCode version, images, and a hash of the configuration: pearl refuses to resume a run when one of them changed.
+
+It also costs less waiting: 16.1 seconds for one trial against 140.5 with `harbor run`, median of five. To be honest about it: the gain comes mostly from the image prepared once per task, and the model in that test answers instantly. A real agent works for minutes, and pearl does not make it work faster.
+
+A small detail I enjoy: pearl is written in [Blood](https://github.com/anomalyco/blood), a language published by Anomaly, the team behind OpenCode.
 
 **The harness benchmark** runs OpenCode on a fresh copy of a test repository, in three arms: no plugin, one plugin, the full harness. Each cell has its own `HOME` and its own configuration, checked before any model call. A test decides success from a file, a row in the `opencode.db` database or a plugin log. The tasks you saw this week (the sentinel file of day 2, the made-up token of day 1, the wrong annotation of day 3) all come from this benchmark.
 
