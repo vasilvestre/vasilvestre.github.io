@@ -1,6 +1,7 @@
 ---
 title: "Avent OpenCode, jour 5 : le cadeau, tout assembler et le mesurer"
 date: 2026-12-25T06:00:00.000Z
+updatedAt: 2026-12-25T10:30:00.000Z
 ---
 
 ## Le récap
@@ -56,13 +57,23 @@ C'est l'inverse de l'approche d'oh-my-openagent, qui livre un gros plugin, un bi
 
 Depuis le premier jour, je répète la même règle : aucun modèle ne juge un autre modèle. Voici les outils qui la font tenir.
 
-**`measure.mjs`** lit les événements que chaque plugin journalise quand l'option `log` est active :
+**[pearl](https://github.com/vasilvestre/pearl)** répond à la question la plus difficile : le harnais aide-t-il sur de vraies tâches, et pas seulement sur mes tests maison ? Il lance des tâches [Harbor](https://pypi.org/project/harbor/), comme celles de Terminal-Bench, avec OpenCode, et compare plusieurs bras côte à côte : par exemple sans plugin et avec le harnais.
 
 ```sh
-node measure.mjs --days 7
+pearl run bench.json --tasks short --arms bare,harness --name first
+pearl view
 ```
 
-Il compte les événements par plugin, les combinaisons de champs les plus fréquentes (`action=rewrite, kind=rtk`), et surtout **les plugins qui n'ont rien journalisé**. Un plugin silencieux pendant une semaine ne sert peut-être à rien chez vous : c'est une information aussi utile qu'un compteur élevé.
+Ce qui compte pour une mesure honnête :
+
+* **Une panne du fournisseur n'est pas une erreur de l'agent.** Elle est nommée `provider`, retentée, et jamais comptée dans le score. Après six pannes d'affilée, le run s'arrête au lieu d'enchaîner les échecs.
+* **Les bras tournent dans la même file.** Une heure lente pénalise tout le monde, pas seulement le bras qui passait à ce moment-là.
+* **La comparaison dit si l'écart dépasse la chance.** Pour chaque tâche : tests réussis, temps, tokens, coût et appels d'outils, bras contre bras.
+* **Chaque run est traçable.** Modèle, version d'OpenCode, images, et une empreinte de la configuration : pearl refuse de reprendre un run dont un de ces éléments a changé.
+
+Et il coûte moins cher en attente : 16,1 secondes pour un essai contre 140,5 avec `harbor run`, en médiane sur cinq. Avec une précision honnête : ce gain vient surtout de l'image préparée une fois par tâche, et le modèle de ce test répond instantanément. Un vrai agent travaille des minutes, et pearl ne le fait pas travailler plus vite.
+
+Petit détail qui me fait plaisir : pearl est écrit en [Blood](https://github.com/anomalyco/blood), un langage publié par Anomaly, l'équipe derrière OpenCode.
 
 **Le banc de test du harnais** lance OpenCode sur une copie fraîche d'un dépôt de test, dans trois bras : sans plugin, avec un seul plugin, avec le harnais complet. Chaque cellule a son propre `HOME` et sa propre configuration, vérifiés avant tout appel au modèle. Un test décide du succès à partir d'un fichier, d'une ligne de la base `opencode.db` ou d'un log de plugin. Les tâches que vous avez vues cette semaine (le fichier sentinelle du jour 2, le jeton inventé du jour 1, l'annotation fausse du jour 3) viennent toutes de ce banc.
 
